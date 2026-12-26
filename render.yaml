@@ -6,12 +6,6 @@ databases:
     user: krikbuzz
 
 services:
-  - type: keyvalue
-    name: krikbuzz-redis
-    plan: free
-    ipAllowList: []
-    maxmemoryPolicy: noeviction
-
   - type: web
     name: krikbuzz-api
     runtime: node
@@ -22,50 +16,36 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-
       - key: PORT
         value: "4000"
-
       - key: DATABASE_URL
         fromDatabase:
           name: krikbuzz-db
           property: connectionString
-
       - key: REDIS_URL
         fromService:
           type: keyvalue
-          name: krikbuzz-redis
+          name: gateshield-redis
           property: connectionString
-
       - key: JWT_SECRET
         generateValue: true
-
       - key: JWT_EXPIRES_IN
         value: 7d
-
       - key: CORS_ORIGIN
         sync: false
-
       - key: SIMULATOR_ENABLED
         value: "true"
-
       - key: SIMULATOR_INTERVAL_MS
         value: "3000"
-
       - key: DEFAULT_MATCH_MAX_OVERS
         value: "5"
-
       - key: GEMINI_API_KEY
         sync: false
-
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
-
       - key: AI_TIMEOUT_MS
         value: "5000"
-
       - key: AI_COMMENTARY_ONLY_WITH_VIEWERS
         value: "true"
-
       - key: AI_COMMENTARY_KEY_EVENTS_ONLY
         value: "false"
