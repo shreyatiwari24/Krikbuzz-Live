@@ -2,6 +2,7 @@
 databases:
   - name: krikbuzz-db
     plan: free
+    region: oregon
     databaseName: krikbuzz
     user: krikbuzz
 
@@ -10,6 +11,7 @@ services:
     name: krikbuzz-api
     runtime: node
     plan: free
+    region: oregon
     buildCommand: npm install --include=dev && npm run db:generate && npm run db:deploy --workspace=server && npm run build --workspace=server
     startCommand: npm run start --workspace=server
     healthCheckPath: /api/health
