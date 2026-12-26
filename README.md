@@ -12,6 +12,11 @@ Real-time live cricket scoring, next-over predictions, live leaderboard, AI-mode
 - **Auth**: JWT + `bcryptjs` (`FAN` / `ADMIN` RBAC)
 - **AI**: Gemini API (server-side only via `GEMINI_API_KEY`) with clearly-labeled deterministic fallback mode when unconfigured
 - **Tests**: Vitest, Supertest, WebSocket integration tests, and 50-client WS load test
+- 
+## 📸 Screenshots
+
+### Live Match Dashboard
+![Live Match](./screenshots/dashboard.png)
 
 ## Local Setup (PowerShell)
 
