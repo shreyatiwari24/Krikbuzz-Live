@@ -16,7 +16,8 @@ Real-time live cricket scoring, next-over predictions, live leaderboard, AI-mode
 ## 📸 Screenshots
 
 ### Live Match Dashboard
-![Live Match](./screenshots/dashboard.png)
+
+![Live Match Dashboard](./screenshots/dashboard.png)
 
 ## Local Setup (PowerShell)
 
